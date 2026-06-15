@@ -2,44 +2,39 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <style>
-    body {
-      width: 320px;
-      font-family: Arial, sans-serif;
-      padding: 10px;
-      margin: 0;
-    }
-    h3 {
-      color: #003366;
-      margin-top: 0;
-    }
-    button {
-      width: 100%;
-      padding: 8px;
-      background-color: #003366;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #002244;
-    }
-    textarea {
-      width: 100%;
-      height: 120px;
-      margin-top: 10px;
-      box-sizing: border-box;
-      font-family: monospace;
-      font-size: 11px;
-    }
-  </style>
+  <link rel="stylesheet" href="popup.css">
 </head>
-<body>
-  <h3>BARS Citation Generator</h3>
-  <button id="scrapeBtn">Generate JACoW Citation</button>
-  <textarea id="output" placeholder="Your formatted citation will appear here..."></textarea>
+<body data-active-tab="bibtex">
+
+  <h3>JACoW BARS Citation Utility</h3>
+  
+  <div class="format-selector">
+    <button class="format-btn active" data-format="bibtex">BibTeX</button>
+    <button class="format-btn" data-format="bibitem">\bibitem</button>
+    <button class="format-btn" data-format="word">MS Word</button>
+  </div>
+
+  <div class="config-row" id="entryRow">
+    <label for="refNumber">Bibliography Entry Number:</label>
+    <input type="number" id="refNumber" value="1" min="1" max="99">
+  </div>
+
+  <div class="config-row" id="pageRow">
+    <label for="pageRange">Verify Page Range:</label>
+    <input type="text" id="pageRange" placeholder="e.g. 576-580">
+  </div>
+
+  <button id="actionBtn" class="action-btn">
+    <span>Generate & Copy Citation</span>
+  </button>
+
+  <div class="preview-container">
+    <label>
+      <span>RAW OUTPUT PREVIEW</span>
+      <span id="status">Copied to Clipboard!</span>
+    </label>
+    <textarea id="output" readonly placeholder="Select a format and click generate..."></textarea>
+  </div>
 
   <script src="popup.js"></script>
 </body>

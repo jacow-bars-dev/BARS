@@ -1,0 +1,113 @@
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 12px;
+  margin: 0;
+  background-color: #f8f9fa;
+}
+h3 {
+  margin-top: 0;
+  color: #212529;
+  font-size: 15px;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 6px;
+}
+.format-selector {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  background-color: #e9ecef;
+  padding: 3px;
+  border-radius: 6px;
+}
+.format-btn {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.format-btn.active {
+  background-color: #ffffff;
+  color: #0d6efd;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #495057;
+}
+.config-row input {
+  width: 70px;
+  padding: 4px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  text-align: center;
+}
+.action-btn {
+  width: 100%;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.preview-container {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #6c757d;
+  display: flex;
+  justify-content: space-between;
+}
+textarea {
+  width: 100%;
+  height: 90px;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  resize: none;
+}
+#status {
+  font-size: 11px;
+  color: #198754;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   STATE FILTERS (Maintains a clean UI surface area)
+   ========================================================================== */
+
+/* Hide config inputs by default */
+#entryRow, #pageRow {
+  display: none;
+}
+
+/* Only display the bibliography number field when MS Word is selected */
+body[data-active-tab="word"] #entryRow {
+  display: flex;
+}
+
+/* Page Row visibility is now controlled dynamically by the JS error handler */
+body.show-page-input #pageRow {
+  display: flex;
+}
