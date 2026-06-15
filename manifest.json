@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "BARS - Bibliographic Automated Reference Scraper",
+  "version": "1.0",
+  "description": "Scrapes webpage metadata to generate JACoW-compliant BibTeX, bibitem, and Word citations.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

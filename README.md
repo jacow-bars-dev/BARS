@@ -1,0 +1,1 @@
+BARS is an independent utility designed to generate citations conformal to the official JACoW publishing style guide. Future integration into the core ecosystem is planned.
